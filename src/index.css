@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — semantic colors mapped to Tailwind utilities.      */
+/*  Using @theme inline so utilities reference the runtime CSS vars,   */
+/*  which lets the light/dark toggle work without rebuilding.          */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  --color-canvas: var(--c-canvas);
+  --color-card: var(--c-card);
+  --color-card2: var(--c-card2);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-soft: var(--c-soft);
+  --color-faint: var(--c-faint);
+
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-accent: #22d3ee;
+
+  --color-warn: #f59e0b;
+  --color-danger: #f43f5e;
+  --color-info: #60a5fa;
+  --color-violet: #a78bfa;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  --radius-xl: 1.25rem;
+}
+
+/* Dark (default) */
+:root {
+  --c-canvas: #0b0f14;
+  --c-card: #131a22;
+  --c-card2: #1b2430;
+  --c-line: #26313d;
+  --c-ink: #eef2f6;
+  --c-soft: #97a4b2;
+  --c-faint: #5c6b7a;
+  color-scheme: dark;
+}
+
+/* Light */
+:root[data-theme='light'] {
+  --c-canvas: #f4f6f8;
+  --c-card: #ffffff;
+  --c-card2: #eef1f5;
+  --c-line: #e2e7ee;
+  --c-ink: #0d141c;
+  --c-soft: #55647a;
+  --c-faint: #90a0b4;
+  color-scheme: light;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-canvas);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+
+/* Prevent iOS text-size auto-adjust and rubber-band weirdness */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Hide scrollbars for a native feel while keeping scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe-area helpers for the iPhone notch + home indicator */
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.h-safe-top {
+  height: env(safe-area-inset-top);
+}
+
+/* Number inputs: hide spinners for a cleaner look */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop 0.3s ease-out both;
+}
+
+@keyframes ring {
+  to {
+    stroke-dashoffset: var(--target-offset);
+  }
+}
+
+/* Reusable surface */
+.card {
+  background: var(--c-card);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-xl);
+}
+
+/* Brand gradient text/background helpers */
+.text-gradient {
+  background: linear-gradient(120deg, #34d399, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-brand-gradient {
+  background: linear-gradient(120deg, #10b981, #06b6d4);
+}
